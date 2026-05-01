@@ -1,0 +1,58 @@
+Q1) Write a query to calculate the average age of employees in each department.
+
+Query: select avg(emp.age) as age, dep.name from employees emp
+inner join departments dep
+on emp.department_id = dep.id
+group by dep.name 
+order by dep.name
+Output: +---------+------------+
+| age     | name       |
++---------+------------+
+| 41.4500 | Finance    |
+| 38.4000 | HR         |
+| 37.5500 | IT         |
+| 41.4000 | Marketing  |
+| 38.5500 | Operations |
++---------+------------+
+
+Q2)Write a query to find the department with the highest number of employees whose age is above 40.
+
+Query: select * from (select dep.name as department_name, count(*) as emp_count from departments dep
+join employees emp
+on dep.id = emp.department_id
+where  emp.age > 40
+group by dep.name
+order by emp_count desc) sub
+limit 1
+
+Output:+-----------------+-----------+
+| department_name | emp_count |
++-----------------+-----------+
+| Operations      |       101 |
++-----------------+-----------+
+
+Q3) Write a query to retrieve the count of employees who have in joined in last 100 days.
+
+Query: select count(*) as emp_count from employees
+where joining_date >= current_date - interval 100 day
+
+Output:+-----------+
+| emp_count |
++-----------+
+|       100 |
++-----------+
+
+Q4) Write a query to update the joining date of all employees in the HR department to the yesterday.
+
+Query: update employees
+set joining_date = current_date - interval 1 day
+where joining_date = (select emp.joining_date  from employees emp
+join departments dep on
+emp.department_id = dep.id
+where dep.name = 'HR')
+
+Q5) Write a query to retrieve the count of employees who have in joined in last 100 days.
+
+Query: select count(*) as emp_count from employees
+where joining_date >= current_date - interval 100 day
+
